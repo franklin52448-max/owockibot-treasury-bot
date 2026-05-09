@@ -1,0 +1,20 @@
+{
+  "name": "owockibot-treasury-bot",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "test": "node src/test-run.js",
+    "post:daily": "node src/index.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "@farcaster/hub-nodejs": "^0.15.11",
+    "dotenv": "^17.4.2",
+    "viem": "^2.48.11"
+  }
+}

@@ -1,0 +1,27 @@
+name: Daily Treasury Update
+
+on:
+  schedule:
+    # Run daily at 12:00 UTC
+    - cron: "0 12 * * *"
+  workflow_dispatch: # Allow manual trigger
+
+jobs:
+  post-treasury:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - run: npm install
+
+      - name: Post treasury update
+        env:
+          NEYNAR_API_KEY: ${{ secrets.NEYNAR_API_KEY }}
+          FARCASTER_SIGNER_UUID: ${{ secrets.FARCASTER_SIGNER_UUID }}
+          BASE_RPC_URL: https://mainnet.base.org
+          SAFE_ADDRESS: "0x26B7805Dd8aEc26DA55fc8e0c659cf6822b740Be"
+        run: node src/index.js
